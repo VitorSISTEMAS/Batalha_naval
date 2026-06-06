@@ -1,9 +1,10 @@
-package classes;
-
 public class Principal {
-    static void main() {
-        Mapa_jogador mapa = new Mapa_jogador();
-        boolean esconder_barcos;
-        mapa.exibir_mapa(esconder_barcos = false);
+    public static void main(String[] args) {
+        // Instancia o controlador principal do jogo
+        Batalha jogo = new Batalha();
+
+        jogo.iniciar_jogo();
+
+        IO.println("\nObrigado por jogar Batalha Naval!");
     }
 }
