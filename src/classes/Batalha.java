@@ -1,7 +1,6 @@
-packpage classes;
+package classes;
 
-import.java.util.scanner;
-import.java.util.Random;
+import java.util.Scanner;
 
 public class Batalha{
     private Mapa_jogador j1;
@@ -24,15 +23,12 @@ public class Batalha{
 
         if (contraPc) {
             IO.println("Modo Jogador vs PC selecionado.\n");
-            IO.println("Jogador 1, posicione seus navios:");
-            j1.posicionar_navios();
+            configurando_mapa(j1, "Jogador 1");
             j2.posicionar_navios_aleatoriamente();
         } else {
             IO.println("Modo Jogador vs Jogador selecionado.");
-            IO.println("Jogador 1, posicione seus navios:");
-            j1.posicionar_navios();
-            IO.println("Jogador 2, posicione seus navios:");
-            j2.posicionar_navios();
+            configurando_mapa(j1, "Jogador 1");
+            configurando_mapa(j2, "Jogador 2");
         }
 
         boolean jogoAtivo = true;
@@ -68,67 +64,26 @@ public class Batalha{
                 }
             }
         }
+    }
 
-        private void configurando_mapa(Mapa_jogador mapa, String nome){
-            IO.println("Configurando mapa para " + nome);
-            IO.println("Deseja alocação (1) automática ou (2) manual dos navios?");
-            int opcao = ler.nextInt();
+    private void configurando_mapa(Mapa_jogador mapa, String nome){
+        IO.println("Configurando mapa para " + nome);
+        IO.println("Deseja alocação (1) automática ou (2) manual dos navios?");
+        int opcao = ler.nextInt();
 
-            if (opcao == 1){
-                mapa.alocacao_automatica();
-            }
-            else {
-                mapa.alocar_barco();
-            }
-        }
-
-        if (mapa.validar_posicao(l, c, tamanho, o)){
-            mapa.alocar_barco(l, c, tamanho, o);
-            posicionado = true;
+        if (opcao == 1){
+            mapa.alocacao_automatica();
         }
         else {
-            IO.println("Posição inválida. Tente novamente.");
-        }
-
-        private void realizar_ataque(Mapa_jogador atacante, Mapa_jogador defensor){
-            IO.println("Digite as coordenadas para atacar (linha e coluna), lembrando que as colunas são letras de A a J: ");
-            int linha = ler.nextInt();
-            char coluna = ler.next().charAt(0);
-
-            if (defensor.validar_ataque(linha, coluna)){
-                boolean acerto = defensor.registrar_ataque(linha, coluna);
-                if (acerto){
-                    IO.println("Acertou um navio!");
-                }
-                else {
-                    IO.println("Errou. Água!");
-                }
-            }
-            else {
-                IO.println("Coordenadas inválidas. Tente novamente.");
-            }
-            private void ataque_pc(Mapa_jogador atacante, Mapa_jogador defendor){
-                Random aleatoriio = new Random();
-                int linha;
-                char coluna;
-                boolean ataqueValido = false;
-                while (!ataqueValido){
-                    linha = aleatoriio.nextInt(10);
-                    coluna = (char) ('A' + aleatoriio.nextInt(10));
-
-                    if (defendor.validar_ataque(linha, coluna)){
-                        boolean acerto = defendor.registrar_ataque(linha, coluna);
-                        if (acerto){
-                            IO.println("PC acertou um navio!");
-                        }
-                        else {
-                            IO.println("PC errou. Água!");
-                        }
-                        ataqueValido = true;
-                    }
-                }
-            }
-
+            mapa.alocar_barco();
         }
     }
 
+    private void realizar_ataque(Mapa_jogador atacante, Mapa_jogador defensor){
+        atacante.atacar(defensor);
+    }
+
+    private void ataque_pc(Mapa_jogador atacante, Mapa_jogador defensor){
+        atacante.atacar_aleatoriamente(defensor);
+    }
+}
